@@ -114,7 +114,7 @@ Scenario groups in the tutorial: **funded** = `funded = 1`; **funded and dated**
 - `VGN_STOP_TIMES`: trip_id, arrival_time, departure_time (text HH:MM:SS, may exceed 24:00), stop_id, stop_sequence, stop_headsign, pickup_type, drop_off_type.
 - `VGN_CALENDAR`: service_id, monday..sunday (1/0), start_date, end_date (DATE). `VGN_CALENDAR_DATES`: service_id, date (DATE), exception_type (1 added, 2 removed).
 - `VGN_TRANSFERS`: from_stop_id, to_stop_id, transfer_type, min_transfer_time.
-- The feed covers 2026-06-24 to 2026-12-12 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
+- The feed covers 2026-12-13 to 2027-12-11 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
 
 ### VEHICLE_CAPACITY — how many people one scheduled trip can carry, per line_mode
 | column | meaning |
@@ -243,7 +243,7 @@ diversion_id, name, kind (`Radumleitung` = cycle-path closure with diversion, `M
 
 ## Joins
 - Area rollups by location: `X.district_no = DISTRICTS.district_no` for stops, project stations, cycle segments, counters.
-- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 21 Oct 2026: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2026-10-21'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 24 Oct 2026, with `saturday = 1`, filtered the same way.
+- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 20 Jan 2027: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2027-01-20'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 23 Jan 2027, with `saturday = 1`, filtered the same way.
 - Service cuts: `PT_SERVICE_CUTS."line" = VGN_ROUTES."route_short_name"`, with `day_type` `mon_thu` for the reference weekday and `sat` for the reference Saturday (see the table for how each rule cuts trips).
 - Capacity offered: add `JOIN VEHICLE_CAPACITY v ON v."line_mode" = r."line_mode" LEFT JOIN LINE_CAPACITY l ON l."line" = r."route_short_name" AND l."line_mode" = r."line_mode"` and `SUM(COALESCE(l."capacity_per_trip", v."capacity_per_trip"))` instead of `COUNT(*)`.
 - Demand: `DISTRICT_POPULATION` and `DISTRICT_EMPLOYMENT` join on `district_no`. `DISTRICT_HOUSING` and `DISTRICT_PROFILE` join on `district_no` and `year`.

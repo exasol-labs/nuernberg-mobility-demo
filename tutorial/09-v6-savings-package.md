@@ -22,7 +22,7 @@ Two tables hold the packages:
 
   [data/data-model.md](../data/data-model.md) says which rows make up each package; [research/vag-cuts-2027-notes.md](../research/vag-cuts-2027-notes.md) says why.
 
-Much of P3 falls on the weekend: before 8:00 on Saturdays and Sundays, only the Nightliner network runs, as on a strike day. So the page has a day switch: the reference weekday (Wednesday 21 Oct 2026) or the reference Saturday (Saturday 24 Oct 2026).
+Much of P3 falls on the weekend: before 8:00 on Saturdays and Sundays, only the Nightliner network runs, as on a strike day. So the page has a day switch: the reference weekday (Wednesday 20 Jan 2027) or the reference Saturday (Saturday 23 Jan 2027).
 
 Choices you'll make with the agent:
 - **Compared with what?** Capacity per person against the 2027 city average without cuts says where an area ends up. The share of its capacity a package takes away says what the package takes. The map shows one or the other, and the hover shows both.
