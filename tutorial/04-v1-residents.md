@@ -4,7 +4,7 @@
 
 ## The idea
 
-The simplest measure you can think of: for each area, count the scheduled departures on the reference weekday (Wednesday 21 Oct 2026) at the stops that stand in the area, divide by its residents, and compare with the city as a whole:
+The simplest measure you can think of: for each area, count the scheduled departures on the reference weekday (Wednesday 20 Jan 2027) at the stops that stand in the area, divide by its residents, and compare with the city as a whole:
 
 - 1.0× means the area gets as many departures per resident as Nürnberg on average.
 - 0.5× means half as many, 2× twice as many.

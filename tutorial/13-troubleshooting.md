@@ -53,7 +53,7 @@ Every dashboard in this tutorial runs on Dash Server. Say "Build it on Dash Serv
 
 - **The cycle network:** it isn't downloaded; the build reads the OpenStreetMap snapshot in `data/source/osm_cycling_ways.json.gz`. Only `--refresh-osm` asks the public Overpass servers for a new one. If they answer 502, 504 or time out, they are at capacity: the snapshot is kept, try again later.
 - **The bicycle counters fail:** the script reads the city's Eco-Counter pages, which can change without notice. It reports the failure at the end and carries on; the build then skips `BIKE_COUNT_STATIONS` and `BIKE_COUNTS_DAILY`, and everything else works. `--skip-bike-counters` leaves them out on purpose.
-- **A newer VGN timetable:** the feed is refreshed about every quarter. If your download no longer covers Wednesday 21 Oct 2026, pick a Wednesday inside its date range and tell your agent (see [AGENTS.md](../AGENTS.md)).
+- **A newer VGN timetable:** the feed is refreshed about every quarter. If your download no longer covers Wednesday 20 Jan 2027, pick a Wednesday inside its date range and tell your agent (see [AGENTS.md](../AGENTS.md)).
 
 `exakit data-load` skips tables that are already loaded. To reload one table, for example after you rebuilt the CSVs or a load was interrupted, drop it first and load its file again. The `starter-kit` profile of `exapump` has write rights; the agent's MCP login doesn't, so you run this yourself:
 ```bash

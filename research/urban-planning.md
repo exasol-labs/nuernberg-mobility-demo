@@ -62,7 +62,7 @@ Measured from each new-build project's site (the centre of its outline on the ci
 
 ## v6: the savings package
 
-The city must save, and VAG has proposed five packages of service cuts (`PT_SAVINGS_PACKAGES`). The council decides by 30 Nov 2026. v6 is deliberately simpler than v4 and v5: one fixed base (2027, with the new homes and the funded projects of that year), and three controls: the package (none, P1–P5), the day (reference Wednesday or Saturday) and the view (capacity per person, or the areas most affected). Only P3 is published line by line (`PT_SERVICE_CUTS`); P1 and P2 are sorted out of its rules by the package descriptions, P4 adds its three concrete measures, and P5 shows the same cuts as P4.
+The city must save, and VAG has proposed five packages of service cuts (`PT_SAVINGS_PACKAGES`). The council decided on 19 Nov 2026: about €5 m, roughly P3, softened (bus 82 stays, trams 10 and 11 until 22:30, regular weekend service from 5:00); see vag-cuts-2027-notes.md. v6 is deliberately simpler than v4 and v5: one fixed base (2027, with the new homes and the funded projects of that year), and three controls: the package (council decision, none, P1–P5), the day (reference Wednesday or Saturday) and the view (capacity per person, or the areas most affected). Only P3 is published line by line (`PT_SERVICE_CUTS`); P1 and P2 are sorted out of its rules by the package descriptions, P4 adds its three concrete measures, and P5 shows the same cuts as P4.
 
 What to look at:
 - How much each package removes on a weekday and on a Saturday, and where the big jump comes. Saturday loses more because P3 runs only the Nightliner network before 8:00.

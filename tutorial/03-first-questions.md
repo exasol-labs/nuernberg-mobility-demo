@@ -16,7 +16,7 @@ What data do we have about Nürnberg here? Give me an overview: what each group 
 How many scheduled departures are there in Nürnberg on a typical weekday, by mode? Which stations have the most?
 ```
 
-Watch how the agent works: it shows the SQL, runs it, checks the result for plausibility, then answers. It should name the weekday it uses, Wednesday 21 Oct 2026, and count only the stops inside the city: the feed covers the whole VGN region.
+Watch how the agent works: it shows the SQL, runs it, checks the result for plausibility, then answers. It should name the weekday it uses, Wednesday 20 Jan 2027, and count only the stops inside the city: the feed covers the whole VGN region.
 
 Follow up in your own words, for example:
 

@@ -27,7 +27,7 @@ v1 and v2 produce numbers that look reasonable, and the page explains them. But 
 
 Once jobs count (w = 1), the change is just as clear. Relative to the city average, Gostenhof goes from about 0.14× in v2 to about 1.7× in v3, and Maiach, with about 14,600 jobs and mostly buses, from about 0.6× to about 0.13×, the lowest of all 79. Eberhardshof stays low in both: a robust finding.
 
-The numbers were measured in November 2026. A newer timetable changes them a little.
+The numbers were measured on the timetable valid from 13 Dec 2026 (reference weekday Wed 20 Jan 2027). A newer timetable changes them a little.
 
 **The lesson.** The numbers looked fine. What caught the flaw was knowing the city (two neighbours on one U-Bahn line can't be 16 times apart) and reading the SQL the dashboard shows. That's why every page lists the SQL it ran, and why [AGENTS.md](../AGENTS.md) holds the rules a planner would apply.
 

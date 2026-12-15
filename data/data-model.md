@@ -114,7 +114,7 @@ Scenario groups in the tutorial: **funded** = `funded = 1`; **funded and dated**
 - `VGN_STOP_TIMES`: trip_id, arrival_time, departure_time (text HH:MM:SS, may exceed 24:00), stop_id, stop_sequence, stop_headsign, pickup_type, drop_off_type.
 - `VGN_CALENDAR`: service_id, monday..sunday (1/0), start_date, end_date (DATE). `VGN_CALENDAR_DATES`: service_id, date (DATE), exception_type (1 added, 2 removed).
 - `VGN_TRANSFERS`: from_stop_id, to_stop_id, transfer_type, min_transfer_time.
-- The feed covers 2026-06-24 to 2026-12-12 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
+- The feed covers 2026-12-13 to 2027-12-11 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
 
 ### VEHICLE_CAPACITY — how many people one scheduled trip can carry, per line_mode
 | column | meaning |
@@ -133,7 +133,7 @@ Values: S-Bahn 600 (Talent 2 / Coradia, blend of single and double units; standi
 line, line_mode, capacity_per_trip, basis, sources: U1 604 (one G1, verified), U2/U3 580 (mostly two coupled DT3; share of long trains inferred), S1/S2 600, S3/S4/S5 620, S6 405. Use `COALESCE(line override, mode value)`. These are planning values, not measured loads. A departure weighted by `capacity_per_trip` is **capacity offered**.
 
 ### PT_SAVINGS_PACKAGES — the city's five savings packages for the VAG service (proposal, Oct 2026)
-One row per package, transcribed from page 1 of the council document (planning status 27 Oct 2026, decision due 30 Nov 2026). Columns: `package` (P1–P5), `builds_on` (each package includes the one before), `passengers_lost_per_year_est`, `savings_eur_per_year` (**VAG's own estimates**, not computed from this dataset), `implementation_start`, `implementation_note`, `decision_by`, `vag_note` (P1 is recommended by VAG's supervisory board; for P4 and P5 VAG strongly recommends deciding later), `main_measures_de` (as printed), `main_measures_en`, `detailed_in_pt_service_cuts` (1 if `PT_SERVICE_CUTS` has rules that cut trips for the package: P1–P4; 0 for P5, whose own measures are too vague to model), `source`.
+One row per package, transcribed from page 1 of the council document (planning status 27 Oct 2026, decision due 30 Nov 2026; the council decided on 19 Nov 2026, see **The council's decision** under `PT_SERVICE_CUTS`). Columns: `package` (P1–P5), `builds_on` (each package includes the one before), `passengers_lost_per_year_est`, `savings_eur_per_year` (**VAG's own estimates**, not computed from this dataset), `implementation_start`, `implementation_note`, `decision_by`, `vag_note` (P1 is recommended by VAG's supervisory board; for P4 and P5 VAG strongly recommends deciding later), `main_measures_de` (as printed), `main_measures_en`, `detailed_in_pt_service_cuts` (1 if `PT_SERVICE_CUTS` has rules that cut trips for the package: P1–P4; 0 for P5, whose own measures are too vague to model), `source`.
 
 | package | passengers lost per year (VAG) | € saved per year (VAG) | from |
 |---|---|---|---|
@@ -167,6 +167,8 @@ Digitized from the same document by `scripts/digitize_vag_cuts_2027.py` → `dat
 - **P1, P2:** rows of stage `2027-03` with `package` ≤ the package.
 - **P3, P4:** rows of stage `2027-08` with `package` ≤ the package.
 - **P5:** has no rules of its own that cut trips. On a map it shows the same cuts as P4. Say that P5 goes further in ways the document doesn't specify.
+
+**The council's decision.** On 19 Nov 2026 the council adopted the VAG cuts (the 2027 budget passed on 23 Nov 2026): VAG saves about €5 m in 2027, roughly P3, softened by an amendment from CSU, SPD and Grüne-Volt: bus 82 stays, trams 10 and 11 run until 22:30 instead of 18:30, weekends keep regular service from 5:00 (no Nightliner-only mornings), and Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf. VAG hasn't published which lines and headways change yet. Model it as "Council decision": P3's end-state rows (stage `2027-08`, `package` up to P3) without bus 82's `line_dropped` rule, without the rules whose `text_de` mentions the Nightliner network, and with the trams 10 and 11 `window_dropped` rule moved from 18:30 to 22:30; everything else as in P3. It follows press reports (Nordbayern, 24 Nov 2026; t-online, 23 Nov 2026), so label it as such.
 
 Don't take P1 or P2 from the end-state rows: on Saturdays, the end state replaces P2's dropped morning trips with P3's Nightliner-only mornings, so the end-state rows would understate P2.
 
@@ -209,13 +211,13 @@ From the Radwegenetzplan PDF (Stand 01/2021, Verkehrsplanungsamt). `scripts/digi
 It's a plan from January 2021: some `planned` lines are built by now (compare them with today's OSM cycle infrastructure), and `ROADWORKS` (`is_cycling = 1`) has the current projects.
 
 ### WEATHER_DAILY — DWD station 03668 Nürnberg
-count_date, temp_min_c, temp_max_c, temp_mean_c, rain_mm, sunshine_hours, cloud_cover_pct (oktas converted to %), snow_depth_cm, wind_mean_ms, source (`historical` = quality-checked, through 2025-12-31; `recent` after). 2025-01-01 to 2026-10-27.
+count_date, temp_min_c, temp_max_c, temp_mean_c, rain_mm, sunshine_hours, cloud_cover_pct (oktas converted to %), snow_depth_cm, wind_mean_ms, source (`historical` = quality-checked, through 2025-12-31; `recent` after). 2025-01-01 to shortly before the download.
 
 ### BIKE_COUNT_STATIONS — the 12 permanent bicycle counters
 station (RZG001–RZG012), station_name, site_id, lat, lon, bezirk_no, district_no, in_nuernberg, first_data, last_data, note. Königstor (RZG001) is out of service since April 2024.
 
 ### BIKE_COUNTS_DAILY — one row per counter per day
-count_date, station, dir_in, dir_out, total, zero_reported, temp_min_c, temp_max_c, rain_mm, sunshine_hours, cloud_cover_pct. 2025-01-01 to 2026-10-27. The counter pages report an outage as 0; such days have `total` empty and `zero_reported = 1`. Directions are labeled only "in" and "out". Seewiesenweg (RZG004) stops in Nov 2025, Kornburger Straße (RZG012) in Jun 2026.
+count_date, station, dir_in, dir_out, total, zero_reported, temp_min_c, temp_max_c, rain_mm, sunshine_hours, cloud_cover_pct. 2025-01-01 to shortly before the download. The counter pages report an outage as 0; such days have `total` empty and `zero_reported = 1`. Directions are labeled only "in" and "out". Seewiesenweg (RZG004) stops in Nov 2025, Kornburger Straße (RZG012) in Jun 2026.
 
 The counts are read from the city's public Eco-Counter pages when the dataset is built (`scripts/build_nuernberg_dataset.py`; `--skip-bike-counters` leaves them out). There is no API and no stated licence.
 
@@ -243,7 +245,7 @@ diversion_id, name, kind (`Radumleitung` = cycle-path closure with diversion, `M
 
 ## Joins
 - Area rollups by location: `X.district_no = DISTRICTS.district_no` for stops, project stations, cycle segments, counters.
-- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 21 Oct 2026: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2026-10-21'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 24 Oct 2026, with `saturday = 1`, filtered the same way.
+- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 20 Jan 2027: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2027-01-20'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 23 Jan 2027, with `saturday = 1`, filtered the same way.
 - Service cuts: `PT_SERVICE_CUTS."line" = VGN_ROUTES."route_short_name"`, with `day_type` `mon_thu` for the reference weekday and `sat` for the reference Saturday (see the table for how each rule cuts trips).
 - Capacity offered: add `JOIN VEHICLE_CAPACITY v ON v."line_mode" = r."line_mode" LEFT JOIN LINE_CAPACITY l ON l."line" = r."route_short_name" AND l."line_mode" = r."line_mode"` and `SUM(COALESCE(l."capacity_per_trip", v."capacity_per_trip"))` instead of `COUNT(*)`.
 - Demand: `DISTRICT_POPULATION` and `DISTRICT_EMPLOYMENT` join on `district_no`. `DISTRICT_HOUSING` and `DISTRICT_PROFILE` join on `district_no` and `year`.
@@ -294,4 +296,4 @@ GROUP BY 1, 2 ORDER BY 3 DESC;
 - Bicycle counters: twelve points, daily values only, one out of service, outages reported as 0.
 - OSM cycle infrastructure says nothing about width, surface quality, gaps or junction safety.
 - GTFS `shapes` is not in this feed, so route geometry is not available; use stop sequences.
-- Service cuts: a proposal, not a decision (the council decides by 30 Nov 2026). Only P3 is published line by line; which of its rules belong to P1 and P2 is inferred from the package descriptions, P4 is modeled only through its three concrete measures (with an assumed 30/60-minute split by mode), and P5 adds nothing that can be modeled. Shortened routes, short runs, on-demand replacements and the weekend-morning Nightliner network are listed but not modeled, so the modeled loss is slightly too high on weekend mornings and too low where routes are shortened. The passenger and euro figures are VAG's estimates.
+- Service cuts: P1–P5 are the proposal; the council decided on 19 Nov 2026 (roughly P3, softened), and that decision is modeled from press reports until VAG publishes the 2027 timetable. Only P3 is published line by line; which of its rules belong to P1 and P2 is inferred from the package descriptions, P4 is modeled only through its three concrete measures (with an assumed 30/60-minute split by mode), and P5 adds nothing that can be modeled. Shortened routes, short runs, on-demand replacements and the weekend-morning Nightliner network are listed but not modeled, so the modeled loss is slightly too high on weekend mornings and too low where routes are shortened. The passenger and euro figures are VAG's estimates.

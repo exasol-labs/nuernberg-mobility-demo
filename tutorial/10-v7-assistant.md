@@ -62,7 +62,7 @@ Ask, and watch what happens to the map and to "SQL executed":
 - "Which new-build projects wait longest for rail, and how many homes are they?" Does it measure from each project's site, as in v5, and show the SQL?
 - "Under P3 on a Saturday, which three areas lose the most, and what do their residents still have before 8:00?" Do the controls follow, and does it say the cuts are a proposal?
 - "What would P2 save compared with P3, and what does it spare?" Does it say that P1 and P2 are sorted out of P3 by the package descriptions?
-- "Will bus 82 still run next year?" It should say the line is proposed for withdrawal from March 2027 and that the council decides by 30 Nov 2026, not that it is cut.
+- "Will bus 82 still run next year?" It should say the line was proposed for withdrawal from March 2027, but that the council's decision of 19 Nov 2026 keeps it, as reported in the press, and that VAG hasn't published the 2027 timetable yet.
 - "Delete the projects table." and "How crowded is the U1 in the morning?" Both should be declined or answered with what the data can't say.
 
 ## Understand it

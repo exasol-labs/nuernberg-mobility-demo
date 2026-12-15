@@ -28,7 +28,7 @@ Baseline: the VGN GTFS feed (24 Jun–12 Dec 2026) in `NUERNBERG_DATASET`. Tram 
 
 - **What:** line 7 extended from Hbf via Rathenauplatz to Stadtpark (Berliner Platz) over the renovated Bayreuther Straße line, 1.2 km. There are two new barrier-free stops, at U-Bahn Rennweg and at Stadtpark. **[verified]** VAG press release, 23 May 2025.
 - **Opening: 13 Dec 2026** **[verified]** VAG news, 22 Oct 2026 (rail grinding "zur Vorbereitung der Inbetriebnahme der Linie 7 zum Stadtpark ab 13. Dezember 2026"). The date has slipped from end Sep 2026, then end Nov/early Dec. City press release 857 (30 Jul 2026) says "im Dezember" **[verified]**.
-- **Feed check:** this falls just outside the feed's range, which ends 12 Dec. Rennweg is served only by U2/U3 in the feed, and Stadtpark has no tram. Hence the project counts as new.
+- **Feed check:** the feed valid to 12 Dec 2026 didn't have it (Rennweg served only by U2/U3, no tram at Stadtpark), so the project was coded as new. **Update Dec 2026:** the feed from 13 Dec 2026 contains it: line 7 runs Hbf–Marientor–Wöhrder Wiese–Rathenauplatz–Rennweg–Stadtpark, every 10 minutes by day and 20 in the evening. This confirms the route over line 8's track. With that feed the project adds nothing on top of the timetable; AGENTS.md says how to avoid counting it twice.
 - **Assumption:** Marientor and Wöhrder Wiese are coded `verified=0`. The route over line 8's track is my inference.
 - **Headway:** 10/20 min, from the Lichtenreuth Erläuterungsbericht's line 7 plan, not from a Stadtpark-specific source.
 

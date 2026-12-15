@@ -28,7 +28,7 @@ I want one briefing per growth corridor: the south-east (Lichtenreuth group and 
 2. What they get: capacity per person against the 2024 city average, for 2024 and 2033, with no projects, the funded projects and the funded and dated projects, using the v5 model.
 3. When it arrives: for each large new-build project, the year rail reaches it and the gap to its first occupancy, as in v5.
 4. What's in the way: the tram-track works in the corridor per year, 2026 to 2035, and the share of the corridor's capacity offered at tram stops within 50 m of an active track work. Call that service at risk, not a closure, and say how far ahead the city plans its works.
-5. What the cuts take away: capacity per person today and under each proposed savings package, on the weekday and on the Saturday, as in v6, and the lines in the corridor that the cuts touch.
+5. What the cuts take away: capacity per person today, under the council's decision of 19 November 2026 and under each proposed savings package, on the weekday and on the Saturday, as in v6, and the lines in the corridor that the cuts touch.
 6. What cycling adds: the corridor's cycle network today, the km the 2021 plan adds, and the cycle-path works planned.
 
 End each briefing with three lines in plain words: the main finding, the main risk, and what the data can't say. Write them from the numbers on the page, not from memory, and keep the caveat line and the "SQL executed" foldout as in every dashboard.
