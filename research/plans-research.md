@@ -63,7 +63,7 @@ The Magnetbahn to Klinikum Süd is off the table. I found no current debate on a
 
 ## Notes on the dataset
 
-- **Feed date matters.** Any VGN GTFS feed valid to 12 Dec 2026 lacks the tram 7 extension to Stadtpark, which starts on 13 Dec 2026. Feeds from 13 Dec 2026 include it.
+- **Feed date matters.** Any VGN GTFS feed valid to 12 Dec 2026 lacks the tram 7 extension to Stadtpark, which starts on 13 Dec 2026. Feeds from 13 Dec 2026 include it: the one downloaded in December 2026 does, so don't add the project's capacity on top of it.
 - **Scenario years for the tutorial:** 2026/27 (tram 7 Stadtpark); end 2027 (tram 4 Minervastraße); H1 2028 (U3 Gebersdorf, plus about a year of trial running beforehand); 2030 (Lichtenreuth); 2031/32 (StUB to Reutles). Treat later StUB sections and Klinikum Süd as uncertain.
 - **Temporary disruptions in an Oct–Nov 2026 feed:** Plärrer/Spittlertorgraben (trams 4/6/10 replaced to 13 Nov), Allersberger Straße (trams 6/7/8 diverted), and S1/S2/S3/S4 evening closures. Exclude them or flag them when measuring "normal" service.
 - **Population growth areas** in the sources: Lichtenreuth (new district plus university) and the north along the StUB. The city has about 544,000 residents (StUB brochure).

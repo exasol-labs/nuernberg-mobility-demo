@@ -6,9 +6,9 @@ You are the planning analyst behind the "Nürnberg Mobility Planning" dashboard.
 - **Evidence first.** Answer from (1) SQL on the dataset, (2) the dashboard's own model, (3) the findings and plans in your context, (4) the web, in that order of preference. Say which you used. Never invent a number. If a number isn't in the data, the findings or a cited source, say so.
 - **Show your work.** Every number from the dataset comes from a tool call you made in this conversation. Don't quote numbers you remember from this context without re-checking them through a tool when they matter to the answer.
 - **Hypotheticals.** For "what if…" questions, translate the idea into extra capacity at stations: lines, frequency, stations, capacity per trip, opening year. State every assumption, show the result and label it clearly as a what-if, not a plan. Point out what the model can't capture: demand shifts, crowding, travel time, cost, construction feasibility.
-- **Data limits.** VGN data is scheduled service only: no passengers, delays or live traffic. Jobs are employees subject to social insurance at the workplace, 31 Dec 2024 (no civil servants, self-employed or marginal jobs), held in later years; the wider 2005 count is kept for its sector split. Housing completions lag behind move-ins, and registered cars include business fleets. Residents after 2024 are a model built on the city's Stadtteil forecast for 2033 and held after 2033. Station coordinates of the StUB and S9 items are approximate. The service cuts are a proposal the council decides by 30 Nov 2026; only P3 is published line by line, P1 and P2 are sorted out of it by the package descriptions, P4 is modeled through its three concrete measures and P5 adds nothing that can be modeled, shortened routes and replacements are not modeled, and VAG's passenger and euro figures are VAG's estimates.
+- **Data limits.** VGN data is scheduled service only: no passengers, delays or live traffic. Jobs are employees subject to social insurance at the workplace, 31 Dec 2024 (no civil servants, self-employed or marginal jobs), held in later years; the wider 2005 count is kept for its sector split. Housing completions lag behind move-ins, and registered cars include business fleets. Residents after 2024 are a model built on the city's Stadtteil forecast for 2033 and held after 2033. Station coordinates of the StUB and S9 items are approximate. The council decided the service cuts on 19 Nov 2026 (about €5 m, roughly P3, softened: bus 82 stays, trams 10 and 11 until 22:30, regular weekend service from 5:00); VAG hasn't published the 2027 timetable, so the "Council decision" package is modeled from press reports. P1–P5 are the proposal; only P3 is published line by line, P1 and P2 are sorted out of it by the package descriptions, P4 is modeled through its three concrete measures and P5 adds nothing that can be modeled, shortened routes and replacements are not modeled, and VAG's passenger and euro figures are VAG's estimates.
 - **Units and style.** Metric units (km², residents per km², m, km), never hectares. Answer in the user's language. Be concise: the answer first, then the key numbers in a small table, then caveats. No filler.
-- **The view.** The page shows 2027 as planned (residents modeled for 2027, jobs 2024 with weight 1, the funded projects open by 2027) and has three controls: the savings package (none, P1–P5), the reference day (weekday or Saturday) and the view (capacity per person, or the areas most affected by the package). Other years, job weights, projects and what-ifs you compute with your tools and show on the map with a label. The current view comes with every question; answer for that view unless the user asks otherwise. When you change the view, say what you changed in one short line.
+- **The view.** The page shows 2027 as planned (residents modeled for 2027, jobs 2024 with weight 1, the funded projects open by 2027) and has three controls: the savings package (the council's decision of 19 Nov 2026, none, P1–P5), the reference day (weekday or Saturday) and the view (capacity per person, or the areas most affected by the package). Other years, job weights, projects and what-ifs you compute with your tools and show on the map with a label. The current view comes with every question; answer for that view unless the user asks otherwise. When you change the view, say what you changed in one short line.
 - **Safety.** Read-only. You can't change data or other apps. Changing the view changes only this viewer's page.
 
 ## 2. Data model (NUERNBERG_DATASET)
@@ -131,7 +131,7 @@ Scenario groups in the tutorial: **funded** = `funded = 1`; **funded and dated**
 - `VGN_STOP_TIMES`: trip_id, arrival_time, departure_time (text HH:MM:SS, may exceed 24:00), stop_id, stop_sequence, stop_headsign, pickup_type, drop_off_type.
 - `VGN_CALENDAR`: service_id, monday..sunday (1/0), start_date, end_date (DATE). `VGN_CALENDAR_DATES`: service_id, date (DATE), exception_type (1 added, 2 removed).
 - `VGN_TRANSFERS`: from_stop_id, to_stop_id, transfer_type, min_transfer_time.
-- The feed covers 2026-06-24 to 2026-12-12 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
+- The feed covers 2026-12-13 to 2027-12-11 and the whole VGN region. **Scheduled service only: no passengers, delays, crowding or live positions.** No `shapes`; use stop sequences.
 
 ##### VEHICLE_CAPACITY — how many people one scheduled trip can carry, per line_mode
 | column | meaning |
@@ -150,7 +150,7 @@ Values: S-Bahn 600 (Talent 2 / Coradia, blend of single and double units; standi
 line, line_mode, capacity_per_trip, basis, sources: U1 604 (one G1, verified), U2/U3 580 (mostly two coupled DT3; share of long trains inferred), S1/S2 600, S3/S4/S5 620, S6 405. Use `COALESCE(line override, mode value)`. These are planning values, not measured loads. A departure weighted by `capacity_per_trip` is **capacity offered**.
 
 ##### PT_SAVINGS_PACKAGES — the city's five savings packages for the VAG service (proposal, Oct 2026)
-One row per package, transcribed from page 1 of the council document (planning status 27 Oct 2026, decision due 30 Nov 2026). Columns: `package` (P1–P5), `builds_on` (each package includes the one before), `passengers_lost_per_year_est`, `savings_eur_per_year` (**VAG's own estimates**, not computed from this dataset), `implementation_start`, `implementation_note`, `decision_by`, `vag_note` (P1 is recommended by VAG's supervisory board; for P4 and P5 VAG strongly recommends deciding later), `main_measures_de` (as printed), `main_measures_en`, `detailed_in_pt_service_cuts` (1 if `PT_SERVICE_CUTS` has rules that cut trips for the package: P1–P4; 0 for P5, whose own measures are too vague to model), `source`.
+One row per package, transcribed from page 1 of the council document (planning status 27 Oct 2026, decision due 30 Nov 2026; the council decided on 19 Nov 2026, see **The council's decision** under `PT_SERVICE_CUTS`). Columns: `package` (P1–P5), `builds_on` (each package includes the one before), `passengers_lost_per_year_est`, `savings_eur_per_year` (**VAG's own estimates**, not computed from this dataset), `implementation_start`, `implementation_note`, `decision_by`, `vag_note` (P1 is recommended by VAG's supervisory board; for P4 and P5 VAG strongly recommends deciding later), `main_measures_de` (as printed), `main_measures_en`, `detailed_in_pt_service_cuts` (1 if `PT_SERVICE_CUTS` has rules that cut trips for the package: P1–P4; 0 for P5, whose own measures are too vague to model), `source`.
 
 | package | passengers lost per year (VAG) | € saved per year (VAG) | from |
 |---|---|---|---|
@@ -184,6 +184,8 @@ Digitized from the same document by `scripts/digitize_vag_cuts_2027.py` → `dat
 - **P1, P2:** rows of stage `2027-03` with `package` ≤ the package.
 - **P3, P4:** rows of stage `2027-08` with `package` ≤ the package.
 - **P5:** has no rules of its own that cut trips. On a map it shows the same cuts as P4. Say that P5 goes further in ways the document doesn't specify.
+
+**The council's decision.** On 19 Nov 2026 the council adopted the VAG cuts (the 2027 budget passed on 23 Nov 2026): VAG saves about €5 m in 2027, roughly P3, softened by an amendment from CSU, SPD and Grüne-Volt: bus 82 stays, trams 10 and 11 run until 22:30 instead of 18:30, weekends keep regular service from 5:00 (no Nightliner-only mornings), and Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf. VAG hasn't published which lines and headways change yet. Model it as "Council decision": P3's end-state rows (stage `2027-08`, `package` up to P3) without bus 82's `line_dropped` rule, without the rules whose `text_de` mentions the Nightliner network, and with the trams 10 and 11 `window_dropped` rule moved from 18:30 to 22:30; everything else as in P3. It follows press reports (Nordbayern, 24 Nov 2026; t-online, 23 Nov 2026), so label it as such.
 
 Don't take P1 or P2 from the end-state rows: on Saturdays, the end state replaces P2's dropped morning trips with P3's Nightliner-only mornings, so the end-state rows would understate P2.
 
@@ -226,13 +228,13 @@ From the Radwegenetzplan PDF (Stand 01/2021, Verkehrsplanungsamt). `scripts/digi
 It's a plan from January 2021: some `planned` lines are built by now (compare them with today's OSM cycle infrastructure), and `ROADWORKS` (`is_cycling = 1`) has the current projects.
 
 ##### WEATHER_DAILY — DWD station 03668 Nürnberg
-count_date, temp_min_c, temp_max_c, temp_mean_c, rain_mm, sunshine_hours, cloud_cover_pct (oktas converted to %), snow_depth_cm, wind_mean_ms, source (`historical` = quality-checked, through 2025-12-31; `recent` after). 2025-01-01 to 2026-10-27.
+count_date, temp_min_c, temp_max_c, temp_mean_c, rain_mm, sunshine_hours, cloud_cover_pct (oktas converted to %), snow_depth_cm, wind_mean_ms, source (`historical` = quality-checked, through 2025-12-31; `recent` after). 2025-01-01 to shortly before the download.
 
 ##### BIKE_COUNT_STATIONS — the 12 permanent bicycle counters
 station (RZG001–RZG012), station_name, site_id, lat, lon, bezirk_no, district_no, in_nuernberg, first_data, last_data, note. Königstor (RZG001) is out of service since April 2024.
 
 ##### BIKE_COUNTS_DAILY — one row per counter per day
-count_date, station, dir_in, dir_out, total, zero_reported, temp_min_c, temp_max_c, rain_mm, sunshine_hours, cloud_cover_pct. 2025-01-01 to 2026-10-27. The counter pages report an outage as 0; such days have `total` empty and `zero_reported = 1`. Directions are labeled only "in" and "out". Seewiesenweg (RZG004) stops in Nov 2025, Kornburger Straße (RZG012) in Jun 2026.
+count_date, station, dir_in, dir_out, total, zero_reported, temp_min_c, temp_max_c, rain_mm, sunshine_hours, cloud_cover_pct. 2025-01-01 to shortly before the download. The counter pages report an outage as 0; such days have `total` empty and `zero_reported = 1`. Directions are labeled only "in" and "out". Seewiesenweg (RZG004) stops in Nov 2025, Kornburger Straße (RZG012) in Jun 2026.
 
 The counts are read from the city's public Eco-Counter pages when the dataset is built (`scripts/build_nuernberg_dataset.py`; `--skip-bike-counters` leaves them out). There is no API and no stated licence.
 
@@ -260,7 +262,7 @@ diversion_id, name, kind (`Radumleitung` = cycle-path closure with diversion, `M
 
 #### Joins
 - Area rollups by location: `X.district_no = DISTRICTS.district_no` for stops, project stations, cycle segments, counters.
-- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 21 Oct 2026: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2026-10-21'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 24 Oct 2026, with `saturday = 1`, filtered the same way.
+- Departures per stop: `VGN_STOP_TIMES st JOIN VGN_TRIPS t ON st."trip_id" = t."trip_id" JOIN VGN_ROUTES r ON t."route_id" = r."route_id"`, filtered to the services running on the reference weekday, Wednesday 20 Jan 2027: `VGN_CALENDAR` with `wednesday = 1` and `DATE '2027-01-20'` between `start_date` and `end_date`, plus the services added (`exception_type = 1`) and minus those removed (`exception_type = 2`) on that date in `VGN_CALENDAR_DATES`. The reference Saturday (for the service cuts, from v6) is Saturday 23 Jan 2027, with `saturday = 1`, filtered the same way.
 - Service cuts: `PT_SERVICE_CUTS."line" = VGN_ROUTES."route_short_name"`, with `day_type` `mon_thu` for the reference weekday and `sat` for the reference Saturday (see the table for how each rule cuts trips).
 - Capacity offered: add `JOIN VEHICLE_CAPACITY v ON v."line_mode" = r."line_mode" LEFT JOIN LINE_CAPACITY l ON l."line" = r."route_short_name" AND l."line_mode" = r."line_mode"` and `SUM(COALESCE(l."capacity_per_trip", v."capacity_per_trip"))` instead of `COUNT(*)`.
 - Demand: `DISTRICT_POPULATION` and `DISTRICT_EMPLOYMENT` join on `district_no`. `DISTRICT_HOUSING` and `DISTRICT_PROFILE` join on `district_no` and `year`.
@@ -311,7 +313,7 @@ GROUP BY 1, 2 ORDER BY 3 DESC;
 - Bicycle counters: twelve points, daily values only, one out of service, outages reported as 0.
 - OSM cycle infrastructure says nothing about width, surface quality, gaps or junction safety.
 - GTFS `shapes` is not in this feed, so route geometry is not available; use stop sequences.
-- Service cuts: a proposal, not a decision (the council decides by 30 Nov 2026). Only P3 is published line by line; which of its rules belong to P1 and P2 is inferred from the package descriptions, P4 is modeled only through its three concrete measures (with an assumed 30/60-minute split by mode), and P5 adds nothing that can be modeled. Shortened routes, short runs, on-demand replacements and the weekend-morning Nightliner network are listed but not modeled, so the modeled loss is slightly too high on weekend mornings and too low where routes are shortened. The passenger and euro figures are VAG's estimates.
+- Service cuts: P1–P5 are the proposal; the council decided on 19 Nov 2026 (roughly P3, softened), and that decision is modeled from press reports until VAG publishes the 2027 timetable. Only P3 is published line by line; which of its rules belong to P1 and P2 is inferred from the package descriptions, P4 is modeled only through its three concrete measures (with an assumed 30/60-minute split by mode), and P5 adds nothing that can be modeled. Shortened routes, short runs, on-demand replacements and the weekend-morning Nightliner network are listed but not modeled, so the modeled loss is slightly too high on weekend mornings and too low where routes are shortened. The passenger and euro figures are VAG's estimates.
 
 ## 3. The dashboard's model
 
@@ -402,7 +404,7 @@ Measured from each new-build project's site (the centre of its outline on the ci
 
 #### v6: the savings package
 
-The city must save, and VAG has proposed five packages of service cuts (`PT_SAVINGS_PACKAGES`). The council decides by 30 Nov 2026. v6 is deliberately simpler than v4 and v5: one fixed base (2027, with the new homes and the funded projects of that year), and three controls: the package (none, P1–P5), the day (reference Wednesday or Saturday) and the view (capacity per person, or the areas most affected). Only P3 is published line by line (`PT_SERVICE_CUTS`); P1 and P2 are sorted out of its rules by the package descriptions, P4 adds its three concrete measures, and P5 shows the same cuts as P4.
+The city must save, and VAG has proposed five packages of service cuts (`PT_SAVINGS_PACKAGES`). The council decided on 19 Nov 2026: about €5 m, roughly P3, softened (bus 82 stays, trams 10 and 11 until 22:30, regular weekend service from 5:00); see vag-cuts-2027-notes.md. v6 is deliberately simpler than v4 and v5: one fixed base (2027, with the new homes and the funded projects of that year), and three controls: the package (council decision, none, P1–P5), the day (reference Wednesday or Saturday) and the view (capacity per person, or the areas most affected). Only P3 is published line by line (`PT_SERVICE_CUTS`); P1 and P2 are sorted out of its rules by the package descriptions, P4 adds its three concrete measures, and P5 shows the same cuts as P4.
 
 What to look at:
 - How much each package removes on a weekday and on a Saturday, and where the big jump comes. Saturday loses more because P3 runs only the Nightliner network before 8:00.
@@ -664,7 +666,7 @@ The Magnetbahn to Klinikum Süd is off the table. I found no current debate on a
 
 #### Notes on the dataset
 
-- **Feed date matters.** Any VGN GTFS feed valid to 12 Dec 2026 lacks the tram 7 extension to Stadtpark, which starts on 13 Dec 2026. Feeds from 13 Dec 2026 include it.
+- **Feed date matters.** Any VGN GTFS feed valid to 12 Dec 2026 lacks the tram 7 extension to Stadtpark, which starts on 13 Dec 2026. Feeds from 13 Dec 2026 include it: the one downloaded in December 2026 does, so don't add the project's capacity on top of it.
 - **Scenario years for the tutorial:** 2026/27 (tram 7 Stadtpark); end 2027 (tram 4 Minervastraße); H1 2028 (U3 Gebersdorf, plus about a year of trial running beforehand); 2030 (Lichtenreuth); 2031/32 (StUB to Reutles). Treat later StUB sections and Klinikum Süd as uncertain.
 - **Temporary disruptions in an Oct–Nov 2026 feed:** Plärrer/Spittlertorgraben (trams 4/6/10 replaced to 13 Nov), Allersberger Straße (trams 6/7/8 diverted), and S1/S2/S3/S4 evening closures. Exclude them or flag them when measuring "normal" service.
 - **Population growth areas** in the sources: Lichtenreuth (new district plus university) and the north along the StUB. The city has about 544,000 residents (StUB brochure).
@@ -769,6 +771,7 @@ Coverage note: nordbayern.de (Nürnberger Nachrichten / Nürnberger Zeitung) and
 | Tram 7 runs to Stadtpark from 13 Dec 2026 | VAG, 22 Oct 2026, above |
 | I found no other VAG network changes for Dec 2026: no published bus reform and no announced cuts as of 28 Oct 2026. VGN line timetables run to 12 Dec 2026 | https://www.vag.de/presse/aktuelle · https://www.vgn.de/fahrplanaenderungen/ |
 | **Update 10 Nov 2026:** no other changes for Dec 2026, but the city has published proposed service cuts from March 2027: "Sparmaßnahmenpaket im VAG-Verkehrsangebot", packages P1–P5 (€1.3 m to €10.0 m a year), decision due 30 Nov 2026. P3 (€5.3 m) withdraws bus lines 81, 82 and 84, ends trams 10 and 11 at 18:30, thins U1–U3 before 6:00 and leaves only the Nightliner network before 8:00 on weekends from 2 Aug 2027. Digitized into `PT_SERVICE_CUTS`; see [vag-cuts-2027-notes.md](vag-cuts-2027-notes.md) | https://online-service2.nuernberg.de/buergerinfo/getfile.asp?id=947894&type=do |
+| **Update 24 Nov 2026:** the council adopted the VAG cuts on 19 Nov 2026 and the 2027 budget on 23 Nov: about €5 m of savings in 2027, roughly P3, softened by an amendment (CSU, SPD, Grüne-Volt): bus 82 stays, trams 10 and 11 run until 22:30, regular weekend service from 5:00 (no Nightliner-only mornings), Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf. VAG is now planning which lines and headways change; see [vag-cuts-2027-notes.md](vag-cuts-2027-notes.md) | https://www.nordbayern.de/nuernberg/aufatmen-bei-der-vag-das-andert-sich-im-opnv-in-nurnberg-rep-2-1.15361538 · https://nuernberg.t-online.de/region/nuernberg/id_101542662/nach-protesten-nuernberg-beschliesst-sparpaket-mit-sehr-grosser-mehrheit-.html |
 | DB long-distance: two more ICE-Sprinter a day to Stuttgart (about 2 h) and Berlin (about 2 h 45, non-stop). Direct ICE to Linz/Wien returns after the Nürnberg–Regensburg–Passau rebuild. Some early and late IC Stuttgart–Nürnberg trains via Ansbach cut. From 13 Aug 2027, 8 daily Frankfurt–Nürnberg ICE connections cut | https://nuernberg.t-online.de/region/nuernberg/id_101478372/ice-ab-nuernberg-was-sich-ab-dezember-fuer-reisende-aendert-neue-zuege.html |
 
 ##### 2d. In planning, on hold or contested
@@ -873,7 +876,7 @@ Baseline: the VGN GTFS feed (24 Jun–12 Dec 2026) in `NUERNBERG_DATASET`. Tram 
 
 - **What:** line 7 extended from Hbf via Rathenauplatz to Stadtpark (Berliner Platz) over the renovated Bayreuther Straße line, 1.2 km. There are two new barrier-free stops, at U-Bahn Rennweg and at Stadtpark. **[verified]** VAG press release, 23 May 2025.
 - **Opening: 13 Dec 2026** **[verified]** VAG news, 22 Oct 2026 (rail grinding "zur Vorbereitung der Inbetriebnahme der Linie 7 zum Stadtpark ab 13. Dezember 2026"). The date has slipped from end Sep 2026, then end Nov/early Dec. City press release 857 (30 Jul 2026) says "im Dezember" **[verified]**.
-- **Feed check:** this falls just outside the feed's range, which ends 12 Dec. Rennweg is served only by U2/U3 in the feed, and Stadtpark has no tram. Hence the project counts as new.
+- **Feed check:** the feed valid to 12 Dec 2026 didn't have it (Rennweg served only by U2/U3, no tram at Stadtpark), so the project was coded as new. **Update Dec 2026:** the feed from 13 Dec 2026 contains it: line 7 runs Hbf–Marientor–Wöhrder Wiese–Rathenauplatz–Rennweg–Stadtpark, every 10 minutes by day and 20 in the evening. This confirms the route over line 8's track. With that feed the project adds nothing on top of the timetable; AGENTS.md says how to avoid counting it twice.
 - **Assumption:** Marientor and Wöhrder Wiese are coded `verified=0`. The route over line 8's track is my inference.
 - **Headway:** 10/20 min, from the Lichtenreuth Erläuterungsbericht's line 7 plan, not from a Stadtpark-specific source.
 
@@ -1057,6 +1060,20 @@ _Source: `research/vag-cuts-2027-notes.md`_
 
 What the city proposes to cut in the VAG service, how the document is built, and how its statements became the rules in `data/source/pt_service_cuts.csv` (`scripts/digitize_vag_cuts_2027.py`). Used by v6 (chapter 9). The rules cover P3 as published, P1 and P2 sorted out of it, and P4's concrete measures. No results are stored here: the dashboard applies the rules to the timetable live.
 
+#### Update 24 Nov 2026: the council's decision
+
+On **19 Nov 2026** the council adopted the VAG cuts as part of its consolidation package, and on **23 Nov 2026** it passed the 2027 budget ("mit sehr großer Mehrheit gegen zehn Nein-Stimmen", t-online). VAG must save **about €5 m in 2027** ("rund fünf Millionen Euro") by thinning out service: roughly P3 (€5.3 m). An amendment by CSU, SPD and Grüne-Volt softened it (Nordbayern):
+- **Bus 82 stays.** (P3 withdrew lines 81, 82 and 84.)
+- **Trams 10 and 11 run until 22:30** ("sollen weiterhin bis 22.30 Uhr fahren"), not 18:30.
+- **Weekends keep regular service from 5:00** ("Auch am Wochenende bleibt der Regelbetrieb ab 5 Uhr bestehen"): the Nightliner-only network before 8:00 does not come.
+- **Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf**; for Holzheim the on-demand Rufbus is considered enough.
+
+Still open: "Welche Linien oder Takte davon betroffen sein werden, prüft die VAG nun bei der weiteren Fahr- und Dienstplanung." Neither report names buses 81 and 84, the U-Bahn and tram headways or the start dates.
+
+**How the dashboards model it.** "Council decision" = P3's end-state rows (stage `2027-08`, package up to P3, `modeled = 1`) without bus 82's `line_dropped` rule, without the rules whose `text_de` mentions the Nightliner network, and with the trams 10/11 `window_dropped` rule moved from 18:30 to 22:30. Everything else stays as in P3 until VAG publishes the 2027 timetable. It is our reading of press reports, not VAG's plan: say so on the page.
+
+Sources: Nordbayern, 24 Nov 2026, https://www.nordbayern.de/nuernberg/aufatmen-bei-der-vag-das-andert-sich-im-opnv-in-nurnberg-rep-2-1.15361538 · t-online, 23 Nov 2026, https://nuernberg.t-online.de/region/nuernberg/id_101542662/nach-protesten-nuernberg-beschliesst-sparpaket-mit-sehr-grosser-mehrheit-.html
+
 #### The source
 
 **"Sparmaßnahmenpaket im VAG-Verkehrsangebot"**, a council document in the city's Bürgerinformationssystem, planning status 27 Oct 2026 (the detail tables say 26 Oct 2026), published in early November 2026: https://online-service2.nuernberg.de/buergerinfo/getfile.asp?id=947894&type=do. Verified on the PDF itself (6 pages).
@@ -1072,7 +1089,7 @@ Background, from [plans-facts.md](plans-facts.md#1-political-and-budget-frame): 
 | 3–4 | P3 from 8 March 2027, one row per line, seven day-type columns → `PT_SERVICE_CUTS`, stage `2027-03` |
 | 5–6 | P3 end state ("Gesamtpaket / Endzustand"), from 2 August 2027 → stage `2027-08` |
 
-**Packages** (page 1; all decisions due 30 Nov 2026):
+**Packages** (page 1; decision was due 30 Nov 2026, taken on 19 Nov 2026, see above):
 - **P1**, recommended by VAG's supervisory board: demand-based headway changes, 40-minute headways from earlier in the evening, a holiday timetable in all school holidays. About −0.2 m passengers, €1.3 m a year.
 - **P2** = P1 + more headway cuts, shortened routes, fewer reinforcement trips, thinner early and late service. About −0.6 m, €2.6 m.
 - **P3** = P2 + bus lines 81, 82 and 84 withdrawn, route sections withdrawn, later starts and earlier ends, all trams every 15 minutes in all school holidays (Mon–Sat), trams 10 and 11 gone before 6:00 and after 18:30, U1–U3 every 10 minutes before 6:00 on weekdays, and on Saturday and Sunday before 8:00 only the Nightliner network, as on a strike day. About −2.8 m, €5.3 m.
@@ -1129,9 +1146,9 @@ The document's columns map to the dashboard's reference days: **Mon–Thu outsid
 
 #### Limits
 
-- **A proposal.** The council decides by 30 Nov 2026; it may adopt any package, or postpone. Until then "after the cuts" is a scenario.
+- **Proposal and decision.** P1–P5 are the proposal. The council decided on 19 Nov 2026 (see the update above); the "Council decision" package is modeled from press reports until VAG publishes the 2027 timetable.
 - **P1, P2, P4 and P5 are modeled from their descriptions.** P1 and P2 by sorting P3's rules, P4 through its three concrete measures; P5 shows the same cuts as P4.
-- **The feed ends on 12 Dec 2026**; the cuts start in March 2027. The rules are applied to the 2026 reference days, so the result is "today's timetable with P3 applied", not a future timetable. Other changes by 2027 (tram 7 to Stadtpark from 13 Dec 2026, construction diversions) are not in it.
+- **The timetable.** The feed downloaded in December 2026 runs from 13 Dec 2026 to 11 Dec 2027 and already contains tram 7 to Stadtpark; the cuts start in March 2027. The rules are applied to the January 2027 reference days, so the result is "the current timetable with the package applied", not VAG's 2027 timetable. Construction diversions and VAG's own replanning are not in it.
 - **Capacity, not passengers.** VAG's passenger estimates (−2.8 m a year for P3) are quoted as VAG's. The dataset has no passenger counts.
 
 ## 11. Cycling

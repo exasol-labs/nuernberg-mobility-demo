@@ -17,3 +17,7 @@ data/nuernberg-raw/
 # the presenter's local demo material: run sheet and prebuilt dashboards; attendees' agents build their own
 DEMO.md
 demo/
+
+# presenter material and local tool state stay out of the repo
+demo-kit/
+.serena/

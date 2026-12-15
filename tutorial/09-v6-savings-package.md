@@ -6,10 +6,10 @@
 
 v1 to v5 built the measure and then added the forces acting on the network: who lives there, who works there, how the city grows and what gets built. Each added controls too. v6 adds the money, and drops controls instead of adding them.
 
-Nürnberg must improve its 2027 budget by at least €122 m, and VAG's losses are part of the gap. In early November 2026 the city published the savings package for the VAG service. It has five packages, P1 to P5, each building on the one before, from €1.3 m to €10.0 m a year. The council decides by **30 November 2026**. The cuts start in March 2027, so v6 shows one year, 2027, set up as planned:
+Nürnberg must improve its 2027 budget by at least €122 m, and VAG's losses are part of the gap. In early November 2026 the city published the savings package for the VAG service. It has five packages, P1 to P5, each building on the one before, from €1.3 m to €10.0 m a year. On **19 November 2026** the council decided: VAG saves about €5 m in 2027, roughly P3, but softened. Bus 82 stays, trams 10 and 11 run until 22:30 instead of 18:30, weekends keep regular service from 5:00, and Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf (Nordbayern, 24 Nov 2026). VAG hasn't published the new timetable yet, so the page models the decision from those reports, next to the five packages of the proposal. The cuts start in March 2027, so v6 shows one year, 2027, set up as planned:
 - **Residents** as modeled for 2027, so the new homes of v4 are in.
 - **Jobs** from 2024, weight 1, as in v2.
-- **Service** from the reference day's timetable, plus the funded projects that open by 2027 (v5): tram 7 to Stadtpark, tram 7 back on Allersberger Straße, and tram 4 to Minervastraße.
+- **Service** from the reference day's timetable, plus the funded projects that open by 2027 (v5): tram 7 back on Allersberger Straße and tram 4 to Minervastraße. Tram 7 to Stadtpark opened on 13 Dec 2026 and is already in the timetable.
 
 On top of that base comes the package. There's no year slider and no project or date choice: those questions belong to v4 and v5.
 
@@ -37,13 +37,13 @@ Build v6 as nuernberg-mobility-planning-v6. Reuse the model and look of v5, but 
 Fix the base, with no controls for it: residents as modeled for 2027, jobs 2024 with weight 1, the reference day's timetable plus the funded projects that open by 2027. Drop the year slider and the project and date controls.
 
 Give the page three controls:
-- Package: none, P1, P2, P3, P4, P5. Take the rules from PT_SERVICE_CUTS as the data model describes.
+- Package: the council's decision of 19 November 2026, then none, P1, P2, P3, P4, P5. Take the rules from PT_SERVICE_CUTS as the data model describes, the decision included.
 - Day: the reference weekday or the reference Saturday.
 - View: "capacity per person" colors each area against the 2027 city average without cuts; "most affected" colors each area by the share of its capacity the package takes away and lists the ten areas that lose the largest share.
 
 In the hover and in the list, show each area's residents, capacity per person without cuts and with the package, and the lines that lose trips there. Below the map, add a bar chart of the city's capacity per person for each package on the selected day, and a table of the five packages with VAG's figures next to the share of capacity each one takes away in the model.
 
-Say on the page that the cuts are a proposal the council decides by 30 November 2026, that only P3 is published line by line, and that P1, P2, P4 and P5 are modeled from their descriptions. List in a foldout the measures that couldn't be modeled for the selected package.
+Say on the page what the council decided on 19 November 2026 and that the decision is modeled from press reports until VAG publishes the new timetable, that P1 to P5 are the proposal, that only P3 is published line by line, and that P1, P2, P4 and P5 are modeled from their descriptions. List in a foldout the measures that couldn't be modeled for the selected package.
 
 Before you build it, show me for each package how much capacity it removes on the weekday and on the Saturday, by mode.
 ```
@@ -68,10 +68,10 @@ Explain how one package becomes cut trips: which rows of PT_SERVICE_CUTS make up
 
 ## What the data can't tell you
 
-- **The decision.** The cuts are a proposal. The council may adopt any package, or postpone. Until 30 November 2026, every package on the page is a scenario.
+- **The decision.** The council decided on 19 November 2026, but VAG hasn't published which lines and headways change. "Council decision" is P3 without the three softened cuts, read from press reports; the rest of P3 (buses 81 and 84, the start dates) stays as proposed until the timetable is out. P1 to P5 are the proposal the council chose from.
 - **Which measure belongs to which package.** Only P3 is published line by line. Sorting its rules into P1, P2 and P3 follows the package descriptions; the document doesn't mark it. P4 is modeled through its three concrete measures, the 30/60-minute split by mode is an assumption, and P5 adds nothing that can be modeled.
 - **Everything the rules can't express.** Shortened routes, dropped short runs, named reinforcement trips and on-demand replacements are listed but not modeled. On weekend mornings the Nightliner network replaces day service; its extra trips aren't in the feed, so the loss before 8:00 is a little overstated.
-- **The 2027 timetable.** The rules are applied to the 2026 reference days, with the 2027 projects added. Other changes by then, such as construction diversions, aren't in it.
+- **The 2027 timetable.** The rules are applied to the January 2027 reference days, with the 2027 projects added. Other changes by then, such as construction diversions, aren't in it.
 - **Passengers and time of day.** The model counts capacity offered over the whole day. It can't say how many people are affected, and a line that loses all its evening trips loses only a small share of its daily capacity.
 
 Next: [10 · v7: an assistant that drives the view](10-v7-assistant.md)

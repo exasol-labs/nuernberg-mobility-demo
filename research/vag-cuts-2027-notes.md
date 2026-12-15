@@ -2,6 +2,20 @@
 
 What the city proposes to cut in the VAG service, how the document is built, and how its statements became the rules in `data/source/pt_service_cuts.csv` (`scripts/digitize_vag_cuts_2027.py`). Used by v6 (chapter 9). The rules cover P3 as published, P1 and P2 sorted out of it, and P4's concrete measures. No results are stored here: the dashboard applies the rules to the timetable live.
 
+## Update 24 Nov 2026: the council's decision
+
+On **19 Nov 2026** the council adopted the VAG cuts as part of its consolidation package, and on **23 Nov 2026** it passed the 2027 budget ("mit sehr großer Mehrheit gegen zehn Nein-Stimmen", t-online). VAG must save **about €5 m in 2027** ("rund fünf Millionen Euro") by thinning out service: roughly P3 (€5.3 m). An amendment by CSU, SPD and Grüne-Volt softened it (Nordbayern):
+- **Bus 82 stays.** (P3 withdrew lines 81, 82 and 84.)
+- **Trams 10 and 11 run until 22:30** ("sollen weiterhin bis 22.30 Uhr fahren"), not 18:30.
+- **Weekends keep regular service from 5:00** ("Auch am Wochenende bleibt der Regelbetrieb ab 5 Uhr bestehen"): the Nightliner-only network before 8:00 does not come.
+- **Lohhof, Krottenbach and Holzheim keep their link to Reichelsdorf**; for Holzheim the on-demand Rufbus is considered enough.
+
+Still open: "Welche Linien oder Takte davon betroffen sein werden, prüft die VAG nun bei der weiteren Fahr- und Dienstplanung." Neither report names buses 81 and 84, the U-Bahn and tram headways or the start dates.
+
+**How the dashboards model it.** "Council decision" = P3's end-state rows (stage `2027-08`, package up to P3, `modeled = 1`) without bus 82's `line_dropped` rule, without the rules whose `text_de` mentions the Nightliner network, and with the trams 10/11 `window_dropped` rule moved from 18:30 to 22:30. Everything else stays as in P3 until VAG publishes the 2027 timetable. It is our reading of press reports, not VAG's plan: say so on the page.
+
+Sources: Nordbayern, 24 Nov 2026, https://www.nordbayern.de/nuernberg/aufatmen-bei-der-vag-das-andert-sich-im-opnv-in-nurnberg-rep-2-1.15361538 · t-online, 23 Nov 2026, https://nuernberg.t-online.de/region/nuernberg/id_101542662/nach-protesten-nuernberg-beschliesst-sparpaket-mit-sehr-grosser-mehrheit-.html
+
 ## The source
 
 **"Sparmaßnahmenpaket im VAG-Verkehrsangebot"**, a council document in the city's Bürgerinformationssystem, planning status 27 Oct 2026 (the detail tables say 26 Oct 2026), published in early November 2026: https://online-service2.nuernberg.de/buergerinfo/getfile.asp?id=947894&type=do. Verified on the PDF itself (6 pages).
@@ -17,7 +31,7 @@ Background, from [plans-facts.md](plans-facts.md#1-political-and-budget-frame): 
 | 3–4 | P3 from 8 March 2027, one row per line, seven day-type columns → `PT_SERVICE_CUTS`, stage `2027-03` |
 | 5–6 | P3 end state ("Gesamtpaket / Endzustand"), from 2 August 2027 → stage `2027-08` |
 
-**Packages** (page 1; all decisions due 30 Nov 2026):
+**Packages** (page 1; decision was due 30 Nov 2026, taken on 19 Nov 2026, see above):
 - **P1**, recommended by VAG's supervisory board: demand-based headway changes, 40-minute headways from earlier in the evening, a holiday timetable in all school holidays. About −0.2 m passengers, €1.3 m a year.
 - **P2** = P1 + more headway cuts, shortened routes, fewer reinforcement trips, thinner early and late service. About −0.6 m, €2.6 m.
 - **P3** = P2 + bus lines 81, 82 and 84 withdrawn, route sections withdrawn, later starts and earlier ends, all trams every 15 minutes in all school holidays (Mon–Sat), trams 10 and 11 gone before 6:00 and after 18:30, U1–U3 every 10 minutes before 6:00 on weekdays, and on Saturday and Sunday before 8:00 only the Nightliner network, as on a strike day. About −2.8 m, €5.3 m.
@@ -74,7 +88,7 @@ The document's columns map to the dashboard's reference days: **Mon–Thu outsid
 
 ## Limits
 
-- **A proposal.** The council decides by 30 Nov 2026; it may adopt any package, or postpone. Until then "after the cuts" is a scenario.
+- **Proposal and decision.** P1–P5 are the proposal. The council decided on 19 Nov 2026 (see the update above); the "Council decision" package is modeled from press reports until VAG publishes the 2027 timetable.
 - **P1, P2, P4 and P5 are modeled from their descriptions.** P1 and P2 by sorting P3's rules, P4 through its three concrete measures; P5 shows the same cuts as P4.
-- **The feed ends on 12 Dec 2026**; the cuts start in March 2027. The rules are applied to the 2026 reference days, so the result is "today's timetable with P3 applied", not a future timetable. Other changes by 2027 (tram 7 to Stadtpark from 13 Dec 2026, construction diversions) are not in it.
+- **The timetable.** The feed downloaded in December 2026 runs from 13 Dec 2026 to 11 Dec 2027 and already contains tram 7 to Stadtpark; the cuts start in March 2027. The rules are applied to the January 2027 reference days, so the result is "the current timetable with the package applied", not VAG's 2027 timetable. Construction diversions and VAG's own replanning are not in it.
 - **Capacity, not passengers.** VAG's passenger estimates (−2.8 m a year for P3) are quoted as VAG's. The dataset has no passenger counts.
